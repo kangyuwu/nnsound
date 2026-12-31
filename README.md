@@ -18,6 +18,7 @@
 2. [picks.md](picks.md)：已經挑好的音效清單，依用途分類，附連結和長度
 3. [garageband.md](garageband.md)：GarageBand 混音步驟，一步一步寫
 4. [timing.md](timing.md)：依照劇情段落排好的音效時間表，以及上次混音檢查發現的問題和改法
+5. [masters/treant-v7/README.md](masters/treant-v7/README.md)：古樹王 v7 音效母本（岡育指定的聲音範本），含完整音軌、三層分軌、重建腳本，以及套用到 10 秒模板 A／B 的方法。母本沒有刀劍碰撞聲，之後的影片也不加
 
 ## 最快的做法
 
