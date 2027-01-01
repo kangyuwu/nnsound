@@ -7,23 +7,24 @@
 1. **背景音用母本**，依模板選：
    - **模板 A（變身爆甲系列）**：[masters/treant-v7-6to20/](masters/treant-v7-6to20/README.md)，古樹王 v7 的 6–20 秒（14 秒）。
    - **模板 C（神蛾風格）**：[masters/shen-moth/](masters/shen-moth/README.md)，原版「恩恩討伐神蛾」的完整聲音（約 20 秒）。
-   - **模板 B（變身系列）**：目前還沒有母本。由小滴自己做一個背景音候選，岡育之後核准，核准後就成為模板 B 的母本。
+   - **模板 B（變身系列）**：[masters/transform-b-epic/](masters/transform-b-epic/README.md)，變身系列電影史詩版（10 秒），全部由小滴用程式合成。
    - 不套模板的單支影片：背景音由小滴自己合成，除非岡育另外指定。
 2. **其他音效全部由小滴自己用程式合成**（numpy／ffmpeg／sox 等），例如咆哮、施法、爆甲、必殺技、腳步、風聲、鉤子聲。
 3. **不用網路下載的音效**，也不用付費或扣點的服務。
-4. **不要裝備喀啦聲，不要刀劍或金屬碰撞聲。**
+4. **不要裝備喀啦聲，不要刀劍或金屬碰撞聲；模板 B 也不要爆炸聲和雜訊呼嘯聲。**
 5. 成品響度約 **-14 LUFS**，真峰值不超過 **-1 dBTP**。
 
 ## 文件
 
 1. [masters/treant-v7-6to20/README.md](masters/treant-v7-6to20/README.md)：模板 A 背景音母本，含三層說明、14 秒內的變化、剪成模板 A 10 秒的做法
 2. [masters/shen-moth/README.md](masters/shen-moth/README.md)：模板 C 背景音母本，含聲音隨時間的變化、剪成模板 C 10 秒的做法
-3. [scripts/README.md](scripts/README.md) 與 [scripts/sfx_fire_footsteps_v1.py](scripts/sfx_fire_footsteps_v1.py)：程式合成音效範例（呼嘯、爆裂、燃燒、腳步）
+3. [masters/transform-b-epic/README.md](masters/transform-b-epic/README.md)：模板 B 背景音母本，含時間表與對準新一集秒數的做法
 4. [timing.md](timing.md)：音效出現時機的參考，以及混音檢查發現的問題和改法
+5. [scripts/README.md](scripts/README.md) 與 [scripts/sfx_fire_footsteps_v1.py](scripts/sfx_fire_footsteps_v1.py)：程式合成音效範例（呼嘯、爆裂、燃燒、腳步）
 
 ## 做法
 
-1. 看影片是哪個模板，選對背景母本（模板 B 先用小滴自己做的候選）。
+1. 看影片是哪個模板，選對背景母本。
 2. 依母本 README 的對照表，把母本剪成影片長度；接縫用 0.3–1 秒交叉淡化，結尾淡出。
 3. 依分鏡的秒數，用程式合成需要的音效，對準畫面上動作發生的那一格。
 4. 疊在背景上混音：重要音效出現時把背景壓低；非低音音軌切掉 120 Hz 以下。
