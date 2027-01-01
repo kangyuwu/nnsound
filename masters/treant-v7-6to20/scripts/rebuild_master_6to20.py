@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""重建古樹王 v7 音效母本（不含結尾刀劍碰撞音）。
+"""重建模板 A 音效母本 treant-v7-6to20（古樹王 v7 的 6–20 秒，不含結尾刀劍碰撞音）。
+
+先照古樹王 v7 的做法重建完整 25 秒的三層與混音前版本，再取 6.000–20.000 秒（14 秒），
+頭尾各加 10 ms 淡入淡出避免爆音。
 
 輸入（放在 --src 資料夾，預設 ./src）：
   aurora_source.wav        極光長髮巨獸影片的原聲（20.07 秒，立體聲 48k）
   treant_native.wav        古樹王三段影片接起來的原聲（25 秒）
   rumble_bed_raw.wav       低頻轟鳴底：seg1_a 原聲 0.5–8.2 秒低通 260Hz，正放＋倒放交叉 1.5 秒串接
 輸出（--out，預設 ./out）：
-  master.wav               母本
-  stem_1_native.wav        第 1 層：古樹王原聲＋咆哮，10 秒後接原聲尾段的來回延續
-  stem_2_rumble_bed.wav    第 2 層：低頻轟鳴底
-  stem_3_aurora_bed.wav    第 3 層：極光背景底（延長＋音量曲線）
+  master_6to20_premix.wav  6–20 秒的混音前版本（母本本身以 treant_v7_6to20_master.wav 為準）
+  stem_1_native.wav        第 1 層：古樹王原聲（咆哮尾段，10 秒後接原聲尾段的來回延續），6–20 秒
+  stem_2_rumble_bed.wav    第 2 層：低頻轟鳴底，6–20 秒
+  stem_3_aurora_bed.wav    第 3 層：極光背景底（延長＋音量曲線），6–20 秒
+  full/                    完整 25 秒的中間結果（對照用）
 需要 numpy 和 ffmpeg。
 """
 import argparse, os, wave
@@ -94,10 +98,24 @@ def main():
         src = idx + lag
         ok = sel & (src >= 0) & (src < N)
         out[ok] = pre[src[ok]]
-    save(os.path.join(a.out, 'stem_1_native.wav'), nat)
-    save(os.path.join(a.out, 'stem_2_rumble_bed.wav'), bed)
-    save(os.path.join(a.out, 'stem_3_aurora_bed.wav'), aur)
-    save(os.path.join(a.out, 'premix.wav'), out)
+    full = os.path.join(a.out, 'full')
+    os.makedirs(full, exist_ok=True)
+    save(os.path.join(full, 'stem_1_native.wav'), nat)
+    save(os.path.join(full, 'stem_2_rumble_bed.wav'), bed)
+    save(os.path.join(full, 'stem_3_aurora_bed.wav'), aur)
+    save(os.path.join(full, 'premix.wav'), out)
+    # 取 6–20 秒，頭尾 10 ms 淡入淡出
+    def cut(x):
+        y = x[6 * SR:20 * SR].copy()
+        k = int(0.01 * SR)
+        ramp = np.linspace(0, 1, k)[:, None]
+        y[:k] *= ramp
+        y[-k:] *= ramp[::-1]
+        return y
+    save(os.path.join(a.out, 'stem_1_native.wav'), cut(nat))
+    save(os.path.join(a.out, 'stem_2_rumble_bed.wav'), cut(bed))
+    save(os.path.join(a.out, 'stem_3_aurora_bed.wav'), cut(aur))
+    save(os.path.join(a.out, 'master_6to20_premix.wav'), cut(out))
 
 if __name__ == '__main__':
     main()
